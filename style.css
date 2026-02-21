@@ -1,0 +1,236 @@
+/* Custom CSS for Pinterest Clone */
+
+body {
+    background-color: #e9e9e9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", メイリオ, Meiryo, "ＭＳ Ｐゴシック", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Layout modifications for Sidebar */
+body {
+    background-color: white;
+    /* Match Pinterest's clean background */
+}
+
+/* Left Sidebar Icon Navigation */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 72px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    gap: 30px;
+    z-index: 1030;
+}
+
+.sidebar a {
+    color: #111;
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.sidebar a:hover {
+    background-color: #efefef;
+}
+
+.sidebar .active i {
+    color: #e60023;
+    /* Pinterest Red */
+}
+
+/* Top Search Navigation Bar */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 72px;
+    /* Next to sidebar */
+    width: calc(100% - 72px);
+    height: 72px;
+    background-color: white;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.search-bar-container {
+    flex-grow: 1;
+    margin-right: 20px;
+}
+
+.search-input {
+    background-color: #e9e9e9;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 20px 12px 45px;
+    font-weight: 500;
+    width: 100%;
+    /* Ensure it takes full width of container */
+    height: 48px;
+    /* Give it a solid height like Pinterest */
+}
+
+.search-input:focus {
+    background-color: #e1e1e1;
+    box-shadow: none;
+    outline: none;
+    /* Remove default outline */
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #767676;
+    font-size: 1.1rem;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: 72px;
+    margin-top: 72px;
+    padding: 20px;
+}
+
+/* Masonry Layout */
+.pin-grid {
+    column-count: 5;
+    column-gap: 15px;
+    margin: 20px;
+}
+
+@media (max-width: 1200px) {
+    .pin-grid {
+        column-count: 4;
+    }
+}
+
+@media (max-width: 992px) {
+    .pin-grid {
+        column-count: 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .pin-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 576px) {
+    .pin-grid {
+        column-count: 1;
+    }
+}
+
+.pin-item {
+    break-inside: avoid;
+    margin-bottom: 15px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+    /* Indicate clickable image */
+}
+
+.pin-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+    display: block;
+    /* Removes bottom space under image */
+}
+
+/* Hover Effects (The "Pinterest" feel) */
+.pin-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    border-radius: 16px;
+    pointer-events: none;
+    /* Let clicks pass through overlay unless on a button */
+}
+
+.pin-item:hover .pin-overlay {
+    opacity: 1;
+}
+
+.download-btn {
+    pointer-events: auto;
+    /* Re-enable clicks on the button */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    opacity: 0.9;
+    transition: transform 0.2s;
+}
+
+.download-btn:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.download-btn i {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+/* Auth Forms */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto auto auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.auth-logo {
+    font-size: 3rem;
+    color: #e60023;
+}
+
+.form-control {
+    border-radius: 16px;
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+}
+
+.form-control:focus {
+    border-color: #666;
+    box-shadow: none;
+}
+
+.btn-primary {
+    background-color: #e60023;
+    border-color: #e60023;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #b3001b;
+    border-color: #b3001b;
+}

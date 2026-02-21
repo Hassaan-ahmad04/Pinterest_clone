@@ -1,0 +1,6 @@
+# Ignore the user uploads folder so it doesn't inflate your repo size
+uploads/
+
+# Ignore IDE specific folders if you ever use them
+.vscode/
+.idea/
